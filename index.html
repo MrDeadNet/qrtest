@@ -1,1 +1,87 @@
-<!DOCTYPE html>\n<html lang="en">\n<head>\n    <meta charset="UTF-8">\n    <meta name="viewport" content="width=device-width, initial-scale=1.0">\n    <title>Nailtov</title>\n</head>\n<body>\n    <h1>Welcome to Nailtov</h1>\n    <p>Contact us via <a href="https://g.page/r/CTh4efnjf_ntEBM/review">Google Maps</a> or WhatsApp: +972532211820</p>\n    <p>Master: Анастасия</p>\n</body>\n</html>
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Спасибо за посещение!</title>
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: #ffffff;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            text-align: center;
+            color: #202124;
+        }
+
+        h1 {
+            font-weight: 500;
+            font-size: 24px;
+            margin-bottom: 20px;
+            color: #202124;
+        }
+
+        .emoji-container {
+            display: flex;
+            justify-content: space-between;
+            width: 60%;
+            max-width: 400px;
+        }
+
+        .emoji-button {
+            font-size: 6rem;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            transition: transform 0.3s ease, background-color 0.3s ease;
+        }
+
+        .emoji-button:hover {
+            transform: scale(1.1);
+            background-color: #f1f3f4;
+            border-radius: 50%;
+        }
+
+        .emoji-button:focus {
+            outline: none;
+        }
+    </style>
+</head>
+<body>
+    <h1>Спасибо за посещение! Пожалуйста, оставьте ваш отзыв</h1>
+
+    <div class="emoji-container">
+        <button class="emoji-button" id="happyButton">😊</button>
+        <button class="emoji-button" id="angryButton">😡</button>
+    </div>
+
+    <script>
+        const googleMapsLink = "https://g.page/r/CTh4efnjf_ntEBM/review";
+        const whatsappNumber = "972532211820";
+
+        function generateReview() {
+            const review = "Недавно посетила Nailtov и осталась очень довольна! Мастер Анастасия сделала все идеально. Спасибо за отличный сервис!";
+            return review;
+        }
+
+        document.getElementById("happyButton").addEventListener("click", function() {
+            const review = generateReview();
+
+            navigator.clipboard.writeText(review).then(() => {
+                alert('Отзыв скопирован в буфер обмена!');
+                window.location.href = googleMapsLink;
+            }).catch(err => {
+                console.error('Ошибка копирования отзыва в буфер обмена:', err);
+            });
+        });
+
+        document.getElementById("angryButton").addEventListener("click", function() {
+            window.location.href = `https://wa.me/${whatsappNumber}?text=Я%20хочу%20обсудить%20проблему`;
+        });
+    </script>
+</body>
+</html>
